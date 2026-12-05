@@ -64,13 +64,12 @@ constraints across the split tickets.
     the file (see [architecture-decision-records.md](./architecture-decision-records.md)
     and [postmortems.md](./postmortems.md)).
   - **Alembic migrations** — revision IDs are the same zero-padded numbers (`0001`,
-    `0002`, …). A hook in `migrations/env.py` assigns the next number and chains
-    `down_revision` automatically when you run `uv run alembic revision -m "..."`, so you
-    don't pick the number by hand — but it only sees *your* local revisions, so it can't
-    prevent a collision with something that lands on `main` after you branch. Re-check
-    before merging: a conflict shows up as a duplicate number and/or divergent heads
-    (`alembic heads` returns more than one); resolve it by renumbering above `main`'s
-    latest **and** re-pointing `down_revision` onto it.
+    `0002`, …). Create one with `scripts/new_migration.sh "<message>"`, which picks the next
+    number off the highest local migration (no database needed). It only sees *your* local
+    revisions, so it can't prevent a collision with something that lands on `main` after you
+    branch. Re-check before merging: a conflict shows up as a duplicate number and/or
+    divergent heads (`alembic heads` returns more than one); resolve it by renumbering above
+    `main`'s latest **and** re-pointing `down_revision` onto it.
 - **If the PR includes an ADR**, ask whether its status can be updated to **Accepted**
   (see [architecture-decision-records.md](./architecture-decision-records.md)).
 - **If the PR includes a postmortem**, ask whether its status can be updated to

@@ -130,11 +130,10 @@ to the path). `env.py` imports `Base` for complete metadata, sets the URL from
 `get_settings().database_url`, and connects with retry/backoff. One migration exists:
 `0001_initial_schema_jobs.py` (the `jobs` table, its indexes, and the `job_status` enum).
 Revision IDs are zero-padded incrementing numbers (`0001`, `0002`, …) rather than Alembic's
-default hashes: a `process_revision_directives` hook in `env.py` assigns the next number
-automatically on `uv run alembic revision -m "..."` (`revision_environment = true` makes it
-apply to manual revisions too, so creating one needs the database reachable). The merge-time
-collision rule still applies — see
-[docs/processes/github-hygiene.md](../processes/github-hygiene.md).
+default hashes. Create a migration with `scripts/new_migration.sh "<message>"`, which reads
+the highest existing number and increments it — no database needed (pass `--autogenerate`
+through only when you want Alembic to diff a live schema). The merge-time collision rule
+still applies — see [docs/processes/github-hygiene.md](../processes/github-hygiene.md).
 
 ## Testing and dev
 
