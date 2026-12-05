@@ -6,11 +6,12 @@ record lets future engineers understand the reasoning, and keeps the team from
 relitigating a settled decision without new information.
 
 Artifacts live in [`docs/decisions/`](../decisions/), one file per decision named
-`NNNN-<short-slug>.md` (zero-padded, e.g. `0001-worker-autoscaling.md`). Copy
-[`docs/decisions/_template.md`](../decisions/_template.md) to start.
+`NNNN-<short-slug>.md` (zero-padded, e.g. `0001-worker-autoscaling.md`). Run
+`scripts/new_adr.sh "<short title>"` to copy
+[`_template.md`](../decisions/_template.md) to the next-numbered file.
 
-**Numbering:** when you create an ADR, check the highest number already committed to
-`main` and increment it. If the number collides at PR time, bump it — see
+**Numbering:** the script picks the next number off the highest local file. It can't see
+what lands on `main` after you branch, so if the number collides at PR time, bump it — see
 [github-hygiene.md](./github-hygiene.md).
 
 ## Principle
