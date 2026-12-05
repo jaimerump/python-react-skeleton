@@ -128,8 +128,12 @@ Adding a handler is a process with several silent failure modes; follow the chec
 Alembic lives in `migrations/` (`alembic.ini` sets `script_location` and prepends `src`
 to the path). `env.py` imports `Base` for complete metadata, sets the URL from
 `get_settings().database_url`, and connects with retry/backoff. One migration exists:
-the initial `jobs` table, its indexes, and the `job_status` enum. New migrations must
-chain off the current head on `main` to keep history linear — see
+`0001_initial_schema_jobs.py` (the `jobs` table, its indexes, and the `job_status` enum).
+Revision IDs are zero-padded incrementing numbers (`0001`, `0002`, …) rather than Alembic's
+default hashes: a `process_revision_directives` hook in `env.py` assigns the next number
+automatically on `uv run alembic revision -m "..."` (`revision_environment = true` makes it
+apply to manual revisions too, so creating one needs the database reachable). The merge-time
+collision rule still applies — see
 [docs/processes/github-hygiene.md](../processes/github-hygiene.md).
 
 ## Testing and dev

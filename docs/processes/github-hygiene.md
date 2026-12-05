@@ -63,10 +63,14 @@ constraints across the split tickets.
   - **ADRs and postmortems** — numbered `NNNN-<slug>.md`; increment the number and rename
     the file (see [architecture-decision-records.md](./architecture-decision-records.md)
     and [postmortems.md](./postmortems.md)).
-  - **Alembic migrations** — the sequence is the revision chain, not a filename number: set
-    your new migration's `down_revision` to the current head on `main` so history stays
-    linear. A conflict shows up as divergent heads (`alembic heads` returns more than one);
-    re-point `down_revision` onto the new head to resolve it.
+  - **Alembic migrations** — revision IDs are the same zero-padded numbers (`0001`,
+    `0002`, …). A hook in `migrations/env.py` assigns the next number and chains
+    `down_revision` automatically when you run `uv run alembic revision -m "..."`, so you
+    don't pick the number by hand — but it only sees *your* local revisions, so it can't
+    prevent a collision with something that lands on `main` after you branch. Re-check
+    before merging: a conflict shows up as a duplicate number and/or divergent heads
+    (`alembic heads` returns more than one); resolve it by renumbering above `main`'s
+    latest **and** re-pointing `down_revision` onto it.
 - **If the PR includes an ADR**, ask whether its status can be updated to **Accepted**
   (see [architecture-decision-records.md](./architecture-decision-records.md)).
 - **If the PR includes a postmortem**, ask whether its status can be updated to

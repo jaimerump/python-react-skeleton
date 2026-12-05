@@ -2,6 +2,7 @@ import time
 from logging.config import fileConfig
 
 from alembic import context
+from alembic.script import ScriptDirectory
 from sqlalchemy import engine_from_config, pool
 from sqlalchemy.exc import OperationalError
 
@@ -22,6 +23,20 @@ target_metadata = Base.metadata
 
 _MAX_CONNECT_RETRIES = 5
 _RETRY_BACKOFF_SECONDS = 2.0
+_REV_ID_WIDTH = 4
+
+
+def _next_rev_id() -> str:
+    """Next zero-padded, incrementing revision id (0001, 0002, ...)."""
+    script = ScriptDirectory.from_config(config)
+    numbers = [int(rev.revision) for rev in script.walk_revisions() if rev.revision.isdigit()]
+    return f"{(max(numbers) + 1) if numbers else 1:0{_REV_ID_WIDTH}d}"
+
+
+def process_revision_directives(context, revision, directives) -> None:
+    """Assign sequential numeric revision ids instead of Alembic's random hashes."""
+    if directives:
+        directives[0].rev_id = _next_rev_id()
 
 
 def run_migrations_offline() -> None:
@@ -30,6 +45,7 @@ def run_migrations_offline() -> None:
         target_metadata=target_metadata,
         literal_binds=True,
         dialect_opts={"paramstyle": "named"},
+        process_revision_directives=process_revision_directives,
     )
     with context.begin_transaction():
         context.run_migrations()
@@ -43,7 +59,11 @@ def run_migrations_online() -> None:
     )
     connection = _connect_with_retry(connectable)
     with connection:
-        context.configure(connection=connection, target_metadata=target_metadata)
+        context.configure(
+            connection=connection,
+            target_metadata=target_metadata,
+            process_revision_directives=process_revision_directives,
+        )
         with context.begin_transaction():
             context.run_migrations()
 
