@@ -5,8 +5,13 @@ incident gets a blameless postmortem whose real output is a guardrail that makes
 *whole class* of bug impossible to ship again — not just a regression test for this one
 instance.
 
-Artifacts live in [`docs/postmortems/`](../postmortems/) (one file per incident). Copy
+Artifacts live in [`docs/postmortems/`](../postmortems/), one file per incident named
+`NNNN-<short-slug>.md` (zero-padded, e.g. `0001-silent-scheduled-job.md`). Copy
 [`docs/postmortems/_template.md`](../postmortems/_template.md) to start.
+
+**Numbering:** when you create a postmortem, check the highest number already committed to
+`main` and increment it. If the number collides at PR time, bump it — see
+[github-hygiene.md](./github-hygiene.md).
 
 ## Principle
 

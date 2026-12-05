@@ -128,7 +128,9 @@ Adding a handler is a process with several silent failure modes; follow the chec
 Alembic lives in `migrations/` (`alembic.ini` sets `script_location` and prepends `src`
 to the path). `env.py` imports `Base` for complete metadata, sets the URL from
 `get_settings().database_url`, and connects with retry/backoff. One migration exists:
-the initial `jobs` table, its indexes, and the `job_status` enum.
+the initial `jobs` table, its indexes, and the `job_status` enum. New migrations must
+chain off the current head on `main` to keep history linear — see
+[docs/processes/github-hygiene.md](../processes/github-hygiene.md).
 
 ## Testing and dev
 

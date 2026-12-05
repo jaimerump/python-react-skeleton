@@ -5,8 +5,13 @@ the way we did* — written when the decision is made, not reconstructed months 
 record lets future engineers understand the reasoning, and keeps the team from
 relitigating a settled decision without new information.
 
-Artifacts live in [`docs/decisions/`](../decisions/) (one file per decision). Copy
+Artifacts live in [`docs/decisions/`](../decisions/), one file per decision named
+`NNNN-<short-slug>.md` (zero-padded, e.g. `0001-worker-autoscaling.md`). Copy
 [`docs/decisions/_template.md`](../decisions/_template.md) to start.
+
+**Numbering:** when you create an ADR, check the highest number already committed to
+`main` and increment it. If the number collides at PR time, bump it — see
+[github-hygiene.md](./github-hygiene.md).
 
 ## Principle
 
@@ -23,7 +28,7 @@ Beyond "what we chose," a good ADR captures four things every time:
 ## The process
 
 1. **Write the ADR when the decision is made** — during or alongside the implementing PR —
-   in `docs/decisions/<short-slug>.md`.
+   in `docs/decisions/NNNN-<short-slug>.md` (see numbering above).
 2. **Status lifecycle:** `Proposed → Accepted → (later) Superseded by <link>`. Never edit
    a decided ADR to reverse it — supersede it with a new one that links back.
 3. **Keep it short** — a page or two.
