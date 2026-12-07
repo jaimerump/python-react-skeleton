@@ -1,0 +1,29 @@
+# AGENTS.md
+
+This repo keeps its knowledge in `docs/`. Before working in an area, read the relevant
+doc; when your change makes one out of date, update it.
+
+## Where the knowledge lives
+
+| Directory | What it holds | Consult it when… |
+|---|---|---|
+| [`docs/architecture/`](docs/architecture/) | **How the system works** — [`frontend.md`](docs/architecture/frontend.md) (the `ui/` app), [`backend.md`](docs/architecture/backend.md) (the `src/app/` FastAPI + worker). | …you're changing code and need to know how a piece fits together. Keep these current when the architecture changes. |
+| [`docs/decisions/`](docs/decisions/) | **Why we did what we did** — Architecture Decision Records (one per significant decision). | …you need the reasoning behind a design, or you're making a significant decision (then write an ADR). |
+| [`docs/processes/`](docs/processes/) | **How we do things** — repeatable procedures (see list below). | …you're about to do a task one of them covers. Follow it. |
+| [`docs/postmortems/`](docs/postmortems/) | **Where things went wrong** — a blameless record per incident. | …something broke (then write one), or before working in a fragile area (read past ones to avoid repeating a failure). |
+
+### Processes
+
+- [`adding-an-automated-job.md`](docs/processes/adding-an-automated-job.md) — the checklist for adding a worker job (the failure modes are silent).
+- [`github-hygiene.md`](docs/processes/github-hygiene.md) — turning a customer requirement into epics/issues, the work order, and PR conventions.
+- [`postmortems.md`](docs/processes/postmortems.md) — the postmortem process and the guardrail ladder.
+- [`architecture-decision-records.md`](docs/processes/architecture-decision-records.md) — when and how to write an ADR.
+
+## Scaffolding scripts
+
+Numbered artifacts are created with scripts in [`scripts/`](scripts/), which pick the next
+`NNNN` off the highest existing file (no database needed):
+
+- `scripts/new_adr.sh "<title>"` → `docs/decisions/NNNN-<slug>.md`
+- `scripts/new_postmortem.sh "<title>"` → `docs/postmortems/NNNN-<slug>.md`
+- `scripts/new_migration.sh "<message>"` → `migrations/versions/NNNN_<slug>.py`

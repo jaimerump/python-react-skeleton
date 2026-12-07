@@ -1,7 +1,7 @@
 """initial schema: jobs
 
-Revision ID: 33fb31e1f943
-Revises: 
+Revision ID: 0001
+Revises:
 Create Date: 2026-09-01 15:02:56.886226
 
 """
@@ -12,7 +12,7 @@ import sqlalchemy as sa
 from sqlalchemy.dialects import postgresql
 
 # revision identifiers, used by Alembic.
-revision: str = '33fb31e1f943'
+revision: str = '0001'
 down_revision: str | None = None
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
