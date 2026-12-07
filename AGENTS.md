@@ -27,3 +27,10 @@ Numbered artifacts are created with scripts in [`scripts/`](scripts/), which pic
 - `scripts/new_adr.sh "<title>"` → `docs/decisions/NNNN-<slug>.md`
 - `scripts/new_postmortem.sh "<title>"` → `docs/postmortems/NNNN-<slug>.md`
 - `scripts/new_migration.sh "<message>"` → `migrations/versions/NNNN_<slug>.py`
+
+## Local development
+
+The full stack runs under Tilt + Docker Compose (`scripts/generate-env.sh`, then `tilt up`
+or `scripts/tilt-auto.sh`). See the [README](README.md#getting-started) and
+[ADR 0001](docs/decisions/0001-tilt-local-development-environment.md). The port math lives in
+`scripts/_ports.sh` and is mirrored in the `Tiltfile` — keep the base ports in sync.

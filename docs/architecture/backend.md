@@ -143,7 +143,13 @@ session-scoped testcontainers Postgres and build the schema from `Base.metadata`
 (Alembic round-trip is tested separately); an autouse fixture resets rows between tests.
 `tests/worker/conftest.py` snapshots/restores the handler registry for isolation.
 
-Dev commands:
+Dev commands — the whole stack runs under Tilt (`scripts/generate-env.sh` then `tilt up`);
+see the [README](../../README.md#getting-started) and
+[ADR 0001](../decisions/0001-tilt-local-development-environment.md). Under Tilt the API,
+worker, and migrations run as Docker Compose services built from the repo's `Dockerfile`
+(same entry points — `uvicorn app.api.main:app`, `python -m app.worker`,
+`alembic upgrade head`), ordered `postgres → migrations → api → ui` (worker + LocalStack via
+the `docker-compose.localstack.yml` overlay). The equivalent manual sequence:
 
 ```bash
 uv sync                                    # install deps
