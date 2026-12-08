@@ -26,6 +26,9 @@ htmlcov/
 # Ruff
 .ruff_cache/
 
+# Tilt (downloaded extensions)
+tilt_modules/
+
 # --- Frontend (ui/) ---
 # Dependencies
 node_modules/

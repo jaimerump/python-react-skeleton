@@ -161,6 +161,11 @@ stripping, manual vendor chunk splitting), `vitest.config.ts` (jsdom, `test/setu
 `tsconfig*.json`, `eslint.config.js` (incl. the boundary rules), `tailwind.config.ts`,
 and `playwright.config.ts`.
 
+Under Tilt (see the [README](../../README.md#getting-started)) the UI runs containerized
+from `ui/Dockerfile` (`dev` target: `npm run dev -- --host 0.0.0.0`) with `ui/src/` hot-reloaded.
+Compose sets `VITE_PROXY_TARGET=http://api:8000` and leaves `VITE_API_URL` empty, so the
+`/api` dev proxy still works — just pointed at the `api` service instead of localhost.
+
 Client env vars (only `VITE_`-prefixed vars reach the browser; see `ui/.env.example`):
 `VITE_API_URL` (empty in dev), `VITE_PROXY_TARGET` (default `http://localhost:8000`),
 `VITE_TEST_AUTH` (`true` enables in-memory test auth, dev only).

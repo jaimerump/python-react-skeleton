@@ -20,8 +20,28 @@ The `api → lib`, `worker → lib`, `lib → neither` boundary is enforced by i
 
 - [docs/architecture/backend.md](docs/architecture/backend.md) — backend (`src/app/`) architecture.
 - [docs/architecture/frontend.md](docs/architecture/frontend.md) — frontend (`ui/`) architecture.
+- [docs/processes/customizing-the-skeleton.md](docs/processes/customizing-the-skeleton.md) — using this skeleton for a real app: rename `app` → your project name (`scripts/rename-project.sh`).
 
 ## Getting started
+
+The whole stack (Postgres → migrations → API → UI, plus LocalStack + the worker) runs
+with one command via [Tilt](https://tilt.dev). Needs Docker + Tilt installed.
+
+```bash
+scripts/generate-env.sh    # create .env (copies ~/.app/.env if present, else .env.example)
+tilt up                    # build + run everything with hot reload; UI at http://localhost:10350
+```
+
+- API `http://localhost:8000`, UI `http://localhost:5173`, Tilt dashboard `http://localhost:10350`.
+- `scripts/tilt-auto.sh` picks the first free instance so you can run several stacks at once
+  (or `INSTANCE=2 tilt up`). `scripts/tilt-cleanup.sh [-v] [instance]` tears one down.
+- `scripts/tilt-ngrok.sh` additionally exposes the UI over an ngrok tunnel (set `NGROK_DOMAIN`)
+  for testing OAuth redirect flows. `tilt up -- --no-localstack` runs just db+api+ui.
+
+See [ADR 0001](docs/decisions/0001-tilt-local-development-environment.md) for the rationale.
+
+<details>
+<summary>Manual (no Tilt)</summary>
 
 ```bash
 uv sync                                    # install deps into .venv
@@ -31,6 +51,7 @@ uv run alembic upgrade head                # create the schema
 uv run uvicorn app.api.main:app --reload   # API at http://localhost:8000
 uv run python -m app.worker                # worker (needs APP_SQS_QUEUE_URL)
 ```
+</details>
 
 Health checks: `GET /health` (liveness), `GET /ready` (DB reachable).
 
