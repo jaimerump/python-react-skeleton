@@ -20,6 +20,7 @@ The `api → lib`, `worker → lib`, `lib → neither` boundary is enforced by i
 
 - [docs/architecture/backend.md](docs/architecture/backend.md) — backend (`src/app/`) architecture.
 - [docs/architecture/frontend.md](docs/architecture/frontend.md) — frontend (`ui/`) architecture.
+- [docs/processes/customizing-the-skeleton.md](docs/processes/customizing-the-skeleton.md) — using this skeleton for a real app: rename `app` → your project name (`scripts/rename-project.sh`).
 
 ## Getting started
 

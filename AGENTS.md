@@ -14,6 +14,7 @@ doc; when your change makes one out of date, update it.
 
 ### Processes
 
+- [`customizing-the-skeleton.md`](docs/processes/customizing-the-skeleton.md) — rename the generic `app` name to your real project name (run once when adopting the skeleton).
 - [`adding-an-automated-job.md`](docs/processes/adding-an-automated-job.md) — the checklist for adding a worker job (the failure modes are silent).
 - [`github-hygiene.md`](docs/processes/github-hygiene.md) — turning a customer requirement into epics/issues, the work order, and PR conventions.
 - [`postmortems.md`](docs/processes/postmortems.md) — the postmortem process and the guardrail ladder.
