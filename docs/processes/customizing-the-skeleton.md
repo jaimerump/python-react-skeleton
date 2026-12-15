@@ -99,6 +99,15 @@ is an unambiguous pattern → replacement.
 - **SQS queues** `app-jobs` / `app-jobs-dlq` → `<name>-jobs` / `<name>-jobs-dlq`:
   `docker-compose.localstack.yml` (queue creation + env URLs) and `.env.example`.
 
+### Terraform (`infra/`)
+
+⚠ `rename-project.sh` does **not** yet cover `infra/` (it predates the infra tree) — rename
+these **by hand** until the script is extended: `project = "app"` default in
+`infra/variables.tf`; `app-terraform-state` / `app-terraform-locks` in
+`infra/environments/*/backend.hcl` and `infra/scripts/init.sh`; `github_repo = "app"` and any
+`app-*` examples in `infra/environments/*/terraform.tfvars`. The infra isn't stood up, so
+nothing deployed depends on these yet — but keep them consistent so the first apply is clean.
+
 ### Display / branding
 - API title `title="app API"` → `title="<Name> API"` (`src/app/api/main.py`).
 - HTML `<title>app</title>` → `<title><Name></title>` (`ui/index.html`).

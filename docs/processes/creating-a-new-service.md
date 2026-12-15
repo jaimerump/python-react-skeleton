@@ -62,12 +62,15 @@ modules.
    `mypy src` / `lint-imports`; frontend: `npm run lint` / `typecheck` / `test` / `build`.
    ⚠ There is **no CI workflow in the skeleton yet** — the first service that needs one
    establishes it (e.g. under `.github/workflows/`); call that out in the ADR.
-6. **Terraform.** Add the cloud resources the service needs: a compute/runtime target, its
-   scoped `APP_`-prefixed secrets/env, and — for an async service — its **own SQS queue + DLQ**
-   (`src/app/lib/jobs.py` already routes job types to per-category queues, so splitting is
-   config, not call-site edits). ⚠ There is **no IaC in the skeleton yet** — establish it with
-   the first deployed service, and ⚠ a resource "in the code" doesn't exist until it's applied
-   to each environment.
+6. **Terraform.** Add the cloud resources the service needs in [`infra/`](../../infra/)
+   (see [infrastructure.md](../architecture/infrastructure.md) for the module map and the
+   stand-up-a-new-service recipe): a compute/runtime target (reuse the ECS cluster + the two
+   task roles; attach app permissions via module-emitted policy ARNs on
+   `additional_task_policy_arns`, don't write new inline blocks), its scoped `APP_`-prefixed
+   secrets/env, and — for an async service — its **own SQS queue + DLQ** (`src/app/lib/jobs.py`
+   already routes job types to per-category queues, so splitting is config, not call-site
+   edits). ⚠ The infra is **in the repo but not stood up** — a resource "in the code" doesn't
+   exist until it's `terraform apply`-ed to each environment.
 7. **Docs.** Describe the new service and its boundary in
    [backend.md](../architecture/backend.md) (or [frontend.md](../architecture/frontend.md)),
    and keep [AGENTS.md](../../AGENTS.md) current.
