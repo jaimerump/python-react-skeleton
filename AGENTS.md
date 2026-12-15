@@ -19,6 +19,7 @@ doc; when your change makes one out of date, update it.
 - [`github-hygiene.md`](docs/processes/github-hygiene.md) — turning a customer requirement into epics/issues, the work order, and PR conventions.
 - [`postmortems.md`](docs/processes/postmortems.md) — the postmortem process and the guardrail ladder.
 - [`architecture-decision-records.md`](docs/processes/architecture-decision-records.md) — when and how to write an ADR.
+- [`customer-facing-documentation.md`](docs/processes/customer-facing-documentation.md) — rules for docs we show customers (self-contained, no internals, focused on money/data/compliance guarantees).
 
 ## Scaffolding scripts
 
