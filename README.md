@@ -1,5 +1,7 @@
 # app
 
+> This is a generic version of the core framework that I built for LunchTable and MeasureIQ. This structure has been tested in production, performs well, and significantly improved my productivity.
+
 Backend built on **FastAPI + `svcs` DI + SQLAlchemy/Alembic on Postgres + a separate
 SQS-polling worker**, organized as three layers so the API and worker are thin entry
 points over a shared, framework-agnostic core.
