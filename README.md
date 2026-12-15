@@ -72,6 +72,11 @@ A service is a class extending `BaseService` + a `create_*` factory + one regist
 line in `lib/service_registry.py`. Endpoints resolve it with
 `await services.aget(MyService)`. Keep authorization a separate `Depends`.
 
+## Creating a new deployable service
+
+A separate running process (a new frontend, API, or worker) is a bigger step — see
+[docs/processes/creating-a-new-service.md](docs/processes/creating-a-new-service.md).
+
 ## Adding an async job
 
 See [docs/processes/adding-an-automated-job.md](docs/processes/adding-an-automated-job.md).
