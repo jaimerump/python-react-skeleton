@@ -60,3 +60,20 @@ pnpm-debug.log*
 
 # Editor / OS
 .DS_Store
+
+# --- Terraform (infra/) ---
+# Local provider/module cache and state. The lock file and *.tfvars/*.hcl env
+# configs ARE committed (they carry no secrets; the DB password is generated and
+# lives only in Secrets Manager).
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+*.tfplan
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc

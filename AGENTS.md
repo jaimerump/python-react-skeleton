@@ -7,7 +7,7 @@ doc; when your change makes one out of date, update it.
 
 | Directory | What it holds | Consult it when… |
 |---|---|---|
-| [`docs/architecture/`](docs/architecture/) | **How the system works** — [`frontend.md`](docs/architecture/frontend.md) (the `ui/` app), [`backend.md`](docs/architecture/backend.md) (the `src/app/` FastAPI + worker). | …you're changing code and need to know how a piece fits together. Keep these current when the architecture changes. |
+| [`docs/architecture/`](docs/architecture/) | **How the system works** — [`frontend.md`](docs/architecture/frontend.md) (the `ui/` app), [`backend.md`](docs/architecture/backend.md) (the `src/app/` FastAPI + worker), [`infrastructure.md`](docs/architecture/infrastructure.md) (the AWS `infra/` Terraform, **not stood up yet**). | …you're changing code and need to know how a piece fits together. Keep these current when the architecture changes. |
 | [`docs/decisions/`](docs/decisions/) | **Why we did what we did** — Architecture Decision Records (one per significant decision). | …you need the reasoning behind a design, or you're making a significant decision (then write an ADR). |
 | [`docs/processes/`](docs/processes/) | **How we do things** — repeatable procedures (see list below). | …you're about to do a task one of them covers. Follow it. |
 | [`docs/postmortems/`](docs/postmortems/) | **Where things went wrong** — a blameless record per incident. | …something broke (then write one), or before working in a fragile area (read past ones to avoid repeating a failure). |
@@ -37,3 +37,12 @@ The full stack runs under Tilt + Docker Compose (`scripts/generate-env.sh`, then
 or `scripts/tilt-auto.sh`). See the [README](README.md#getting-started) and
 [ADR 0001](docs/decisions/0001-tilt-local-development-environment.md). The port math lives in
 `scripts/_ports.sh` and is mirrored in the `Tiltfile` — keep the base ports in sync.
+
+## Infrastructure
+
+AWS infrastructure-as-code lives in [`infra/`](infra/) (Terraform, two-env dev + prod) with
+its own [`README`](infra/README.md), bootstrap scripts (`infra/scripts/`), and
+[architecture doc](docs/architecture/infrastructure.md) /
+[ADR 0002](docs/decisions/0002-terraform-aws-infrastructure.md). ⚠ It is **in the repo but
+not stood up** — nothing has been applied to any AWS account, and a resource in the code
+doesn't exist until it's applied to each environment.

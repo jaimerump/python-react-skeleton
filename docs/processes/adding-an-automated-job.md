@@ -42,9 +42,12 @@ response is **not** proof the job was queued. Check the return value.
 
 ## Scheduled
 
-Add a scheduler rule (e.g. EventBridge `aws_scheduler_schedule`) targeting the SQS queue
-with `input = { job_type }`, plus a cadence. ⚠ Then **actually apply the infra to each
-environment** — a schedule "in the code" doesn't exist in prod until it's deployed there.
+Add a scheduler rule (an EventBridge `aws_scheduler_schedule` in
+[`infra/modules/eventbridge`](../../infra/modules/eventbridge/) — the shared scheduler role
+is already there; copy the commented example) targeting the SQS queue with
+`input = { job_type }`, plus a cadence. ⚠ Then **actually apply the infra to each
+environment** — a schedule "in the code" doesn't exist in prod until it's deployed there
+(and the infra itself is [not stood up yet](../architecture/infrastructure.md)).
 
 ## Feature flags
 

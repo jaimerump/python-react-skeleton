@@ -22,6 +22,7 @@ The `api → lib`, `worker → lib`, `lib → neither` boundary is enforced by i
 
 - [docs/architecture/backend.md](docs/architecture/backend.md) — backend (`src/app/`) architecture.
 - [docs/architecture/frontend.md](docs/architecture/frontend.md) — frontend (`ui/`) architecture.
+- [docs/architecture/infrastructure.md](docs/architecture/infrastructure.md) — AWS infrastructure (`infra/`), **not stood up yet**.
 - [docs/processes/customizing-the-skeleton.md](docs/processes/customizing-the-skeleton.md) — using this skeleton for a real app: rename `app` → your project name (`scripts/rename-project.sh`).
 
 ## Getting started
@@ -56,6 +57,15 @@ uv run python -m app.worker                # worker (needs APP_SQS_QUEUE_URL)
 </details>
 
 Health checks: `GET /health` (liveness), `GET /ready` (DB reachable).
+
+## Infrastructure
+
+AWS infrastructure-as-code lives in [`infra/`](infra/) — Terraform for a two-environment
+(dev + prod) ECS/Fargate stack (API + worker, RDS, SQS, S3 + CloudFront, GitHub OIDC
+deploy role). It is **in the repo but has not been stood up**: nothing has been applied to
+any AWS account yet. See [docs/architecture/infrastructure.md](docs/architecture/infrastructure.md)
+and [ADR 0002](docs/decisions/0002-terraform-aws-infrastructure.md). It validates without
+AWS: `cd infra && terraform init -backend=false && terraform validate`.
 
 ## Development
 
