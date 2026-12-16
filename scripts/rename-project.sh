@@ -116,6 +116,16 @@ replace "ngrok-app" "ngrok-$name"    # /tmp/ngrok-app.log
 replace "5432/app"       "5432/$name"       # database_url tail (not the /app workdir)
 replace "POSTGRES_DB: app" "POSTGRES_DB: $name"
 
+# --- Terraform (infra/): project identity in defaults, env configs, and state backend.
+#     NOT the look-alikes: the `aws_secretsmanager_secret.app` resource label and the
+#     lowercase "app"/"-app" descriptors in modules/kms + modules/vpc are left alone
+#     (same reasoning as the ASGI `app` variable). ---
+replace 'default     = "app"' "default     = \"$name\""  # project + github_repo defaults, infra/variables.tf
+replace 'github_repo = "app"' "github_repo = \"$name\""  # infra/environments/*/terraform.tfvars
+replace 'project = "app"'     "project = \"$name\""       # infra/README.md prose
+replace "app-terraform-state" "$name-terraform-state"    # infra/environments/*/backend.hcl
+replace "app-terraform-locks" "$name-terraform-locks"    # infra/environments/*/backend.hcl
+
 # --- Display / branding ---
 replace 'title="app API"'    "title=\"$Name API\""
 replace "<title>app</title>" "<title>$Name</title>"

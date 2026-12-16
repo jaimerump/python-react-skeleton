@@ -82,6 +82,27 @@ multi-AZ, WAF/SNS on). Most HA differences derive from `is_production`, not sepa
 variables. **dev is applied first** (it creates the account-wide OIDC provider); later envs
 set `create_github_oidc_provider = false`.
 
+### Adding an environment (e.g. staging)
+
+Deliberately cheap — no new modules, no root edits:
+
+1. **State key:** add `environments/staging/backend.hcl` with a new `key`
+   (`staging/terraform.tfstate`); keep the same `bucket`, `region`, and `dynamodb_table`.
+2. **Config:** add `environments/staging/terraform.tfvars` with `environment = "staging"`
+   and sizing/flags between dev and prod. ⚠ Also add `"staging"` to the `environment`
+   variable's `validation` in `infra/variables.tf` (it currently allows only `dev`/`prod`),
+   or the plan fails.
+3. **OIDC:** set `create_github_oidc_provider = false` (the provider already exists from
+   dev) — a new per-env deploy role is still created.
+4. **Bootstrap + apply:** `scripts/init.sh staging` → `plan.sh staging` → `apply.sh staging`,
+   then `terraform output github_actions_role_arn` for the env's GitHub secret.
+5. ⚠ **Set every `enable_*` flag explicitly** in the new tfvars — an omitted flag silently
+   falls to its variable default, which may not be what you want for that tier.
+
+When CI exists, this is also where you'd add the env's `AWS_<ENV>_DEPLOY_ROLE_ARN` /
+`<ENV>_API_URL` secrets and a `deploy-<env>` workflow (copy dev's, swap the env name + role
+secret). No such workflows exist yet.
+
 ## Bootstrapping & the CI hand-off
 
 Two chicken-and-egg problems shape the order: state can't be remote until the state bucket

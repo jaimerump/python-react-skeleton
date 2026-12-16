@@ -91,7 +91,8 @@ KMS access through its Terraform-apply permissions instead.
 ## Revisit when
 - We actually stand it up — the first apply will surface account-specific gaps (quotas,
   ACM certs, real `github_org`/`github_repo`).
-- A third environment (e.g. staging) is needed — follow the "add an environment" recipe.
+- A third environment (e.g. staging) is needed — follow the ["Adding an environment"
+  recipe](../architecture/infrastructure.md#adding-an-environment-eg-staging).
 - The app gains token encryption (the KMS CMK stops being inert), real auth, or a second
   write region.
 - The output→secret sync or secret population becomes a drift source — script both.
@@ -100,8 +101,8 @@ KMS access through its Terraform-apply permissions instead.
 ## Implementation
 [`infra/`](../../infra/): root `*.tf`, `backend.tf` (partial S3), `environments/{dev,prod}/`,
 `scripts/{init,plan,apply,destroy}.sh`, and `modules/` (the ~15 modules above).
-`rename-project.sh` is **not** yet extended to cover `infra/` — see
-[`customizing-the-skeleton.md`](../processes/customizing-the-skeleton.md) (follow-up).
+`scripts/rename-project.sh` renames the project identity in `infra/` too (leaving the
+look-alikes) — see [`customizing-the-skeleton.md`](../processes/customizing-the-skeleton.md).
 
 ## Sources
 - The "Terraform Infrastructure — Guiding Principles" blueprint (distilled from Lunchtable).

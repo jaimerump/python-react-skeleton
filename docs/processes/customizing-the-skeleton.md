@@ -100,13 +100,17 @@ is an unambiguous pattern → replacement.
   `docker-compose.localstack.yml` (queue creation + env URLs) and `.env.example`.
 
 ### Terraform (`infra/`)
+The script also renames the project identity in the Terraform tree:
+- `project` + `github_repo` defaults in `infra/variables.tf`.
+- `github_repo` in `infra/environments/*/terraform.tfvars`.
+- `app-terraform-state` / `app-terraform-locks` state-backend names in
+  `infra/environments/*/backend.hcl`.
 
-⚠ `rename-project.sh` does **not** yet cover `infra/` (it predates the infra tree) — rename
-these **by hand** until the script is extended: `project = "app"` default in
-`infra/variables.tf`; `app-terraform-state` / `app-terraform-locks` in
-`infra/environments/*/backend.hcl` and `infra/scripts/init.sh`; `github_repo = "app"` and any
-`app-*` examples in `infra/environments/*/terraform.tfvars`. The infra isn't stood up, so
-nothing deployed depends on these yet — but keep them consistent so the first apply is clean.
+It deliberately **leaves the look-alikes** (not the project name, like the ASGI `app`
+variable): the `aws_secretsmanager_secret.app` Terraform resource label and the lowercase
+`app` / `-app` descriptors in `modules/kms` and `modules/vpc`. The infra isn't stood up, so
+nothing deployed depends on these yet — but keeping them consistent makes the first apply
+clean. (`APP_*` task-definition env var names are renamed by the env-prefix rule above.)
 
 ### Display / branding
 - API title `title="app API"` → `title="<Name> API"` (`src/app/api/main.py`).
@@ -118,7 +122,9 @@ nothing deployed depends on these yet — but keep them consistent so the first 
 ## Verify
 
 ```bash
-# No project-name references should remain (only KEEP items — ASGI var, /app, appuser, ui/src/app):
+# No project-name references should remain (only KEEP items — ASGI var, /app, appuser,
+# ui/src/app, and the infra look-alikes: the aws_secretsmanager_secret.app resource label
+# and the lowercase app/-app descriptors in infra/modules/kms + infra/modules/vpc):
 grep -rnI 'app' --exclude-dir=.git .
 
 uv sync && uv run ruff check . && uv run mypy src && uv run lint-imports && uv run pytest
